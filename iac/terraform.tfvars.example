@@ -1,0 +1,18 @@
+region           = "us-east-2"
+correo_remitente = "su-correo@ejemplo.com"
+
+correos_verificados = []
+
+usuarios_demo = [
+  {
+    correo     = "empresa@ejemplo.com"
+    grupo      = "empresas"
+    empresa_id = "EMP-001"
+  },
+  {
+    correo = "admin@ejemplo.com"
+    grupo  = "administradores"
+  }
+]
+
+clave_usuarios_demo = "CambiarEstaClave2026"
