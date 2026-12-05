@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TerraFleet · Alquiler de maquinaria pesada</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%232563eb'/%3E%3Cpath d='M10 29V17h9l4 12M22 24l9-13 8 9' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M39 20l1 9-8-2z' fill='white'/%3E%3Crect x='7' y='32' width='24' height='8' rx='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg class="definiciones" aria-hidden="true">
+    <defs>
+      <linearGradient id="degradado" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1d4ed8"/>
+        <stop offset="1" stop-color="#38bdf8"/>
+      </linearGradient>
+    </defs>
+    <symbol id="logo" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="url(#degradado)"/>
+      <path d="M10 29V17h9l4 12M22 24l9-13 8 9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M39 20l1 9-8-2z" fill="#fff"/>
+      <rect x="7" y="32" width="24" height="8" rx="4" fill="#fff"/>
+      <circle cx="12" cy="36" r="1.8" fill="#1d4ed8"/>
+      <circle cx="19" cy="36" r="1.8" fill="#1d4ed8"/>
+      <circle cx="26" cy="36" r="1.8" fill="#1d4ed8"/>
+    </symbol>
+    <symbol id="maquina-excavadora" viewBox="0 0 120 80">
+      <path d="M18 52V28h20l7 24M12 52h50v10H12zM44 42l24-30 26 22" />
+      <path d="M94 34l12 4-4 18-16-6z" />
+      <rect x="8" y="62" width="58" height="12" rx="6"/>
+    </symbol>
+    <symbol id="maquina-cargador" viewBox="0 0 120 80">
+      <path d="M40 50V20h28l8 30M20 50h66v10H20zM76 44l18 10"/>
+      <path d="M94 42l18 24H88z"/>
+      <circle cx="34" cy="62" r="13"/>
+      <circle cx="74" cy="62" r="13"/>
+    </symbol>
+    <symbol id="maquina-rodillo" viewBox="0 0 120 80">
+      <path d="M52 46V16h30l8 30M42 46h66v12H42z"/>
+      <circle cx="30" cy="56" r="19"/>
+      <circle cx="94" cy="62" r="13"/>
+      <circle cx="30" cy="56" r="4"/>
+    </symbol>
+    <symbol id="maquina-montacargas" viewBox="0 0 120 80">
+      <path d="M30 52V16h30l10 36M24 52h58v12H24zM88 8v60M96 8v60M96 62h20"/>
+      <circle cx="40" cy="64" r="10"/>
+      <circle cx="72" cy="66" r="8"/>
+    </symbol>
+  </svg>
+
+  <template id="plantilla-excavadora">
+    <svg class="excavadora" viewBox="0 0 600 380" aria-hidden="true">
+      <ellipse class="sombra" cx="260" cy="346" rx="240" ry="14"/>
+      <path class="suelo" d="M20 346h560"/>
+      <g class="chasis">
+        <path class="cuerpo" d="M110 205V95h115l24 110z"/>
+        <path class="vidrio" d="M130 115h80l16 70h-96zM170 115v70"/>
+        <rect class="cuerpo" x="75" y="205" width="285" height="65" rx="14"/>
+        <rect class="cuerpo" x="52" y="218" width="34" height="46" rx="10"/>
+      </g>
+      <g class="brazo">
+        <path class="cuerpo" d="M285 225l140-175 32 12-118 175z"/>
+        <path class="piston" d="M270 230l105-90"/>
+        <g class="antebrazo">
+          <path class="cuerpo" d="M425 50l35-8 85 100-24 24z"/>
+          <path class="piston" d="M460 38l62 82"/>
+          <g class="cucharon">
+            <path class="cuerpo" d="M520 142c45-8 62 25 58 52l-22 30c-28 4-52-8-62-26z"/>
+            <path class="dientes" d="M520 220l6 20M538 224l12 18M555 222l20 18"/>
+            <circle class="perno" cx="532" cy="152" r="8"/>
+          </g>
+        </g>
+        <circle class="perno" cx="442" cy="55" r="9"/>
+      </g>
+      <circle class="perno" cx="302" cy="223" r="10"/>
+      <rect class="oruga" x="58" y="270" width="320" height="72" rx="36"/>
+      <g class="ruedas">
+        <circle cx="96" cy="306" r="21"/>
+        <circle cx="156" cy="306" r="21"/>
+        <circle cx="218" cy="306" r="21"/>
+        <circle cx="280" cy="306" r="21"/>
+        <circle cx="338" cy="306" r="21"/>
+      </g>
+    </svg>
+  </template>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="#inicio"><svg><use href="#logo"/></svg>Terra<span>Fleet</span></a>
+      <nav class="menu">
+        <a href="#inicio" data-enlace="inicio">Inicio</a>
+        <a href="#catalogo" data-enlace="catalogo">Catálogo</a>
+        <a href="#publicar" data-enlace="publicar" data-rol="empresa" hidden>Mi flota</a>
+        <a href="#telemetria" data-enlace="telemetria" data-sesion="si" hidden>Monitoreo</a>
+      </nav>
+      <div class="cuenta">
+        <button type="button" id="tema" class="icono" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+        <span id="usuario" data-sesion="si" hidden></span>
+        <a class="boton secundario" href="#ingresar" data-sesion="no">Iniciar sesión</a>
+        <a class="boton" href="#registro" data-sesion="no">Registrarme</a>
+        <button type="button" id="salir" class="secundario" data-sesion="si" hidden>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <p id="aviso" role="status" hidden></p>
+
+  <main>
+    <section id="vista-inicio" class="vista" hidden>
+      <div class="contenedor portada">
+        <div>
+          <p class="etiqueta"><i></i>Alquiler de maquinaria pesada en el norte del Perú</p>
+          <h1>Maquinaria pesada,<em>a un clic.</em></h1>
+          <p class="bajada">Alquila excavadoras, cargadores, rodillos y más por día. Compara tarifas, revisa la disponibilidad, reserva en línea y sigue tu equipo en el mapa.</p>
+          <div class="acciones">
+            <a class="boton grande" href="#catalogo">Ver catálogo →</a>
+            <a class="boton secundario grande" href="#ingresar" data-sesion="no">Iniciar sesión</a>
+          </div>
+        </div>
+        <div class="escena">
+          <div class="dibujo"></div>
+          <article class="flotante arriba"><b>▦</b><div><strong>Disponibilidad al instante</strong><span>Calendario por equipo</span></div></article>
+          <article class="flotante medio"><b>◎</b><div><strong>Monitoreo GPS</strong><span>Posición y recorrido</span></div></article>
+          <article class="flotante abajo"><b>✓</b><div><strong>Reserva segura</strong><span>Sin cruces de fechas</span></div></article>
+        </div>
+      </div>
+      <div class="contenedor bloque">
+        <p class="sobretitulo">Cómo funciona</p>
+        <h2>Alquilar nunca fue tan simple</h2>
+        <div class="pasos">
+          <article class="revelar"><b>01</b><h3>Explora el catálogo</h3><p>Filtra por categoría, ciudad y precio para encontrar el equipo que tu obra necesita.</p></article>
+          <article class="revelar"><b>02</b><h3>Elige tus fechas</h3><p>Revisa los días ocupados, mira el total calculado y reserva en el momento.</p></article>
+          <article class="revelar"><b>03</b><h3>Monitorea tu equipo</h3><p>Durante el alquiler consulta la última posición, la velocidad y el recorrido.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vista-acceso" class="vista dividida" hidden>
+      <aside>
+        <h2>Tu obra no se detiene.<em>Tu maquinaria tampoco.</em></h2>
+        <p>Alquila equipos pesados en minutos, desde cualquier lugar.</p>
+        <ul class="beneficios">
+          <li>Catálogo con tarifas claras por día</li>
+          <li>Disponibilidad en tiempo real</li>
+          <li>Reserva y monitorea tus alquileres en línea</li>
+        </ul>
+        <div class="dibujo"></div>
+      </aside>
+      <div class="panel">
+        <form id="form-ingreso" data-formulario="ingresar">
+          <h2>Bienvenido de nuevo</h2>
+          <p>Ingresa para gestionar tus alquileres.</p>
+          <label>Correo electrónico<input type="email" name="correo" placeholder="tu@correo.com" autocomplete="username" required></label>
+          <label>Contraseña<span class="clave"><input type="password" name="clave" placeholder="••••••••" autocomplete="current-password" required><button type="button" class="ver">Ver</button></span></label>
+          <button type="submit" class="grande">Ingresar</button>
+          <p class="pie-formulario">¿No tienes cuenta? <a href="#registro">Regístrate gratis</a></p>
+        </form>
+        <form id="form-registro" data-formulario="registro">
+          <h2>Crea tu cuenta</h2>
+          <p>Regístrate como cliente para reservar maquinaria.</p>
+          <label>Nombre completo<input name="nombre" placeholder="Ana Torres" autocomplete="name" minlength="3" maxlength="80" required></label>
+          <label>Correo electrónico<input type="email" name="correo" placeholder="tu@correo.com" autocomplete="email" required></label>
+          <label>Celular<input type="tel" name="celular" placeholder="987654321" inputmode="numeric" autocomplete="tel-national" pattern="9[0-9]{8}" maxlength="9" title="9 dígitos, empieza con 9" required><small>9 dígitos, empieza con 9</small></label>
+          <label>Contraseña<span class="clave"><input type="password" name="clave" placeholder="••••••••" autocomplete="new-password" maxlength="72" required><button type="button" class="ver">Ver</button></span></label>
+          <ul id="requisitos">
+            <li data-regla="largo">Al menos 8 caracteres</li>
+            <li data-regla="mayuscula">Al menos una mayúscula</li>
+            <li data-regla="minuscula">Al menos una minúscula</li>
+            <li data-regla="numero">Al menos un número</li>
+            <li data-regla="espacios">Sin espacios al inicio ni al final</li>
+          </ul>
+          <label>Repite la contraseña<span class="clave"><input type="password" name="repetida" placeholder="••••••••" autocomplete="new-password" maxlength="72" required><button type="button" class="ver">Ver</button></span></label>
+          <button type="submit" class="grande">Crear cuenta</button>
+          <p class="pie-formulario">¿Ya tienes cuenta? <a href="#ingresar">Inicia sesión</a></p>
+        </form>
+        <form id="form-codigo" data-formulario="confirmar">
+          <h2>Confirma tu cuenta</h2>
+          <p>Escribe el código que enviamos a tu correo.</p>
+          <label>Correo electrónico<input type="email" name="correo" required></label>
+          <label>Código recibido<input name="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 dígitos" required></label>
+          <button type="submit" class="grande">Confirmar</button>
+          <p class="pie-formulario"><a href="#ingresar">Volver a iniciar sesión</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="vista-catalogo" class="vista contenedor bloque" hidden>
+      <div class="encabezado">
+        <div>
+          <p class="sobretitulo">Catálogo</p>
+          <h2>Equipos disponibles</h2>
+        </div>
+        <span id="resumen"></span>
+      </div>
+      <form id="form-filtros">
+        <div class="categorias" role="radiogroup" aria-label="Categoría">
+          <label><input type="radio" name="categoria" value="" checked><span>Todas</span></label>
+          <label><input type="radio" name="categoria" value="Cargador frontal"><span>Cargadores frontales</span></label>
+          <label><input type="radio" name="categoria" value="Excavadora"><span>Excavadoras</span></label>
+          <label><input type="radio" name="categoria" value="Minicargador"><span>Minicargadores</span></label>
+          <label><input type="radio" name="categoria" value="Montacargas"><span>Montacargas</span></label>
+          <label><input type="radio" name="categoria" value="Retroexcavadora"><span>Retroexcavadoras</span></label>
+          <label><input type="radio" name="categoria" value="Rodillo compactador"><span>Rodillos compactadores</span></label>
+        </div>
+        <div class="filtros">
+          <label class="ancho">Buscar<input type="search" name="texto" placeholder="Nombre o marca" maxlength="80"></label>
+          <label>Ciudad<input name="ciudad" list="ciudades" placeholder="Todas"></label>
+          <label>Precio mín. (S/ por día)<input type="number" name="tarifaMin" min="1" placeholder="0"></label>
+          <label>Precio máx.<input type="number" name="tarifaMax" min="1" placeholder="Sin límite"></label>
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+      <datalist id="ciudades">
+        <option value="Trujillo"></option>
+        <option value="Piura"></option>
+        <option value="Lima"></option>
+        <option value="Chimbote"></option>
+      </datalist>
+      <div id="equipos" class="rejilla"></div>
+      <div class="paginas">
+        <button type="button" id="anterior" class="secundario">← Anterior</button>
+        <span id="pagina"></span>
+        <button type="button" id="siguiente" class="secundario">Siguiente →</button>
+      </div>
+    </section>
+
+    <section id="vista-publicar" class="vista contenedor bloque" hidden>
+      <p class="sobretitulo">Mi flota</p>
+      <h2>Administra tus equipos</h2>
+      <div class="columnas">
+        <form id="form-publicar" class="tarjeta">
+          <h3>Publicar equipo</h3>
+          <label data-rol="administrador">Código de empresa<input name="empresaId"></label>
+          <label>Nombre<input name="nombre" maxlength="120" required></label>
+          <label>Categoría<select name="categoria" required>
+            <option value="">Selecciona</option>
+            <option>Cargador frontal</option>
+            <option>Excavadora</option>
+            <option>Minicargador</option>
+            <option>Montacargas</option>
+            <option>Retroexcavadora</option>
+            <option>Rodillo compactador</option>
+          </select></label>
+          <label>Marca<input name="marca" maxlength="120" required></label>
+          <label>Ciudad<input name="ciudad" list="ciudades" maxlength="120" required></label>
+          <label>Tarifa por día (S/)<input type="number" name="tarifaDia" min="1" max="1000000" step="0.01" required></label>
+          <label>Descripción<textarea name="descripcion" rows="3" maxlength="1000"></textarea></label>
+          <button type="submit">Publicar</button>
+        </form>
+        <form id="form-foto" class="tarjeta">
+          <h3>Subir fotografía</h3>
+          <label>Código del equipo<input name="equipoId" placeholder="EQ-001" required></label>
+          <label>Imagen JPG, PNG o WebP (hasta 5 MB)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp" required></label>
+          <img id="muestra" alt="Vista previa de la imagen elegida" hidden>
+          <button type="submit">Subir</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="vista-telemetria" class="vista contenedor bloque" hidden>
+      <p class="sobretitulo">Monitoreo</p>
+      <h2>Ubicación de tus equipos</h2>
+      <form id="form-telemetria" class="filtros">
+        <label class="ancho">Código del equipo<input name="equipoId" placeholder="EQ-001" required></label>
+        <button type="submit">Ver posición y ruta</button>
+      </form>
+      <div id="posicion" class="datos" hidden></div>
+      <svg id="ruta" viewBox="0 0 600 360" role="img" aria-label="Recorrido de las últimas 24 horas" hidden></svg>
+    </section>
+  </main>
+
+  <dialog id="dialogo-reserva">
+    <form id="form-reserva">
+      <h3 id="titulo-reserva"></h3>
+      <p id="detalle-reserva"></p>
+      <div class="fechas">
+        <label>Desde<input type="date" name="fechaInicio" required></label>
+        <label>Hasta<input type="date" name="fechaFin" required></label>
+      </div>
+      <ul id="ocupado"></ul>
+      <label>Medio de pago de prueba
+        <select name="tokenPago">
+          <option value="tok_aprobado">Tarjeta aprobada (simulada)</option>
+          <option value="tok_rechazado">Tarjeta rechazada (simulada)</option>
+        </select>
+      </label>
+      <p class="total"><span id="dias">Elige las fechas</span><strong id="total"></strong></p>
+      <div class="acciones">
+        <button type="submit">Reservar</button>
+        <button type="button" id="cerrar-reserva" class="secundario">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <div class="contenedor">
+      <div>
+        <a class="marca" href="#inicio"><svg><use href="#logo"/></svg>Terra<span>Fleet</span></a>
+        <p>Alquiler de maquinaria pesada por día. Compara, reserva y monitorea en línea.</p>
+      </div>
+      <div><h4>Explorar</h4><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a></div>
+      <div><h4>Cuenta</h4><a href="#ingresar">Iniciar sesión</a><a href="#registro">Crear cuenta</a></div>
+      <div><h4>Ubicación</h4><p>Trujillo, La Libertad, Perú</p></div>
+    </div>
+    <div class="contenedor legal"><span>© 2026 TerraFleet</span><span>Proyecto académico · Infraestructura como Código · UPAO</span></div>
+  </footer>
+</body>
+</html>
