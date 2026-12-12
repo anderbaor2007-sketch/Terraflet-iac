@@ -15,5 +15,5 @@ output "tema_alertas_arn" {
 }
 
 output "identidades_arn" {
-  value = [for identidad in aws_sesv2_email_identity.este : identidad.arn]
+  value = var.crear_identidades ? [for identidad in aws_sesv2_email_identity.este : identidad.arn] : [for identidad in data.aws_sesv2_email_identity.existente : identidad.arn]
 }
