@@ -46,7 +46,13 @@ resource "aws_sns_topic_subscription" "notificaciones" {
 }
 
 resource "aws_sesv2_email_identity" "este" {
-  for_each = toset(var.correos)
+  for_each = var.crear_identidades ? toset(var.correos) : toset([])
+
+  email_identity = each.key
+}
+
+data "aws_sesv2_email_identity" "existente" {
+  for_each = var.crear_identidades ? toset([]) : toset(var.correos)
 
   email_identity = each.key
 }
