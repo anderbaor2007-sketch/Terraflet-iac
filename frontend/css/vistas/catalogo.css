@@ -1,0 +1,257 @@
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#resumen,
+#pagina {
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.35rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+}
+
+.categorias label {
+  position: relative;
+}
+
+.categorias input {
+  position: absolute;
+  opacity: 0;
+}
+
+.categorias span {
+  display: block;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  color: var(--suave);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.categorias span:hover {
+  background: var(--tenue);
+}
+
+.categorias input:checked + span {
+  background: var(--degradado);
+  color: #fff;
+}
+
+.categorias input:focus-visible + span {
+  outline: 2px solid var(--acento);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: end;
+  margin: 0 0 1.6rem;
+}
+
+.filtros label {
+  flex: 1 1 150px;
+}
+
+.filtros .ancho {
+  flex-grow: 2;
+}
+
+#form-telemetria {
+  margin-top: 1.5rem;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1.2rem;
+}
+
+.equipo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  animation: aparecer 0.5s ease backwards;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.editable {
+  cursor: pointer;
+}
+
+.equipo:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra);
+}
+
+.foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 170px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--tenue), rgb(56 189 248 / 30%));
+}
+
+.foto svg {
+  width: 65%;
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: transform 0.35s;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+  transition: transform 0.35s;
+}
+
+.equipo:hover .foto svg,
+.equipo:hover .foto img {
+  transform: scale(1.07);
+}
+
+.foto span {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--acento);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ficha {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+}
+
+.ficha p {
+  color: var(--suave);
+  font-size: 0.86rem;
+}
+
+.precio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--borde);
+}
+
+.precio strong {
+  font-size: 1.15rem;
+}
+
+.precio small {
+  margin-left: 0.3rem;
+}
+
+.precio button {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+}
+
+.esqueleto {
+  height: 330px;
+  border-radius: 18px;
+  background: linear-gradient(100deg, var(--tenue) 30%, var(--superficie) 50%, var(--tenue) 70%);
+  background-size: 300% 100%;
+  animation: cargar 1.2s linear infinite;
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--suave);
+}
+
+.paginas {
+  justify-content: center;
+  margin-top: 1.8rem;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.tarjeta {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+}
+
+#muestra {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+.datos article,
+.datos > a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  animation: aparecer 0.4s ease backwards;
+}
+
+.datos span {
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+.datos > a {
+  place-items: center;
+  font-weight: 600;
+}

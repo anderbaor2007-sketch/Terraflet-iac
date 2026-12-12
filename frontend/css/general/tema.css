@@ -1,0 +1,456 @@
+:root {
+  --acento-2: #7c3aed;
+  --acento-3: #06b6d4;
+  --calido: #f59e0b;
+  --degradado: linear-gradient(115deg, #1d4ed8 0%, #4f46e5 45%, #06b6d4 100%);
+  --degradado-suave: linear-gradient(135deg, rgb(37 99 235 / 10%), rgb(124 58 237 / 8%) 50%, rgb(6 182 212 / 10%));
+  --sombra-tarjeta: 0 1px 2px rgb(15 23 42 / 6%), 0 12px 28px -18px rgb(29 78 216 / 35%);
+}
+
+:root[data-perfil="empresa"] {
+  --acento-2: #475569;
+  --acento-3: #64748b;
+  --degradado: linear-gradient(110deg, #0f172a, #334155 65%, #475569);
+  --degradado-suave: linear-gradient(135deg, rgb(15 23 42 / 6%), rgb(100 116 139 / 6%));
+}
+
+:root[data-perfil="administrador"] {
+  --acento-3: #c084fc;
+  --degradado: linear-gradient(115deg, #5b21b6, #7c3aed 50%, #c026d3);
+  --degradado-suave: linear-gradient(135deg, rgb(124 58 237 / 10%), rgb(192 38 211 / 8%));
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgb(56 189 248 / 14%), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgb(124 58 237 / 9%), transparent 60%),
+    var(--fondo);
+  background-attachment: fixed;
+  letter-spacing: -0.005em;
+}
+
+:root[data-perfil="empresa"] body {
+  background: var(--fondo);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-weight: 800;
+}
+
+.ico {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico.maquina {
+  width: 1.9em;
+  height: 1.3em;
+  stroke-width: 6;
+}
+.barra {
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--borde), 0 8px 24px -20px rgb(15 23 42 / 30%);
+}
+
+.barra::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--degradado);
+  opacity: 0.55;
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.menu a .ico {
+  opacity: 0.8;
+}
+
+.menu a.activo {
+  background: var(--degradado);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgb(79 70 229 / 70%);
+}
+
+.menu a.activo .ico {
+  opacity: 1;
+}
+
+.menu a:hover:not(.activo) {
+  background: var(--tenue);
+  color: var(--acento-fuerte);
+}
+
+.sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+button:not(.secundario):not(.icono):not(.enlace):not(.pin):not(.mapa-controles button),
+.boton:not(.secundario) {
+  background-size: 160% 100%;
+  transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
+}
+
+button:not(.secundario):not(.icono):not(.enlace):hover:not(:disabled) {
+  background-position: 100% 0;
+}
+.banda-catalogo {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+  padding: 2rem 2.2rem;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--degradado);
+  color: #fff;
+  box-shadow: 0 24px 50px -30px rgb(37 99 235 / 70%);
+}
+
+.banda-catalogo::before,
+.banda-catalogo::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 10%);
+  pointer-events: none;
+}
+
+.banda-catalogo::before {
+  width: 320px;
+  height: 320px;
+  top: -160px;
+  right: -60px;
+}
+
+.banda-catalogo::after {
+  width: 180px;
+  height: 180px;
+  bottom: -110px;
+  right: 280px;
+}
+
+.banda-catalogo > div:first-child {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+  max-width: 560px;
+}
+
+.banda-catalogo .sobretitulo {
+  color: rgb(255 255 255 / 85%);
+}
+
+.banda-catalogo h2 {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.banda-catalogo p {
+  color: rgb(255 255 255 / 85%);
+}
+
+.banda-datos {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.banda-datos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  backdrop-filter: blur(6px);
+  font-size: 0.86rem;
+}
+
+.banda-datos #resumen {
+  color: #fff;
+  font-size: inherit;
+}
+.categorias {
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.categorias span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.categorias span .ico {
+  color: var(--acento);
+}
+
+.categorias input:checked + span .ico {
+  color: #fff;
+}
+
+#form-filtros .filtros {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.titulo-campo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.titulo-campo .ico {
+  color: var(--acento);
+}
+
+.filtros button[type="submit"] {
+  align-self: end;
+  min-height: 2.9rem;
+}
+.equipo {
+  border-radius: 22px;
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.equipo:hover {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--acento) 40%, transparent), 0 22px 40px -22px rgb(29 78 216 / 55%);
+}
+
+.foto {
+  background: var(--degradado-suave), linear-gradient(160deg, var(--tenue), rgb(56 189 248 / 22%));
+}
+
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgb(15 23 42 / 35%), transparent);
+  pointer-events: none;
+}
+
+.foto span {
+  z-index: 1;
+  box-shadow: 0 4px 12px -4px rgb(15 23 42 / 40%);
+}
+
+.ficha h3 {
+  font-size: 1.12rem;
+}
+
+.con-icono {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.con-icono .ico {
+  color: var(--acento);
+}
+
+.precio strong {
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: Sora, "Plus Jakarta Sans", sans-serif;
+  font-size: 1.3rem;
+}
+
+.precio button {
+  display: grid;
+  place-items: center;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.etiqueta .ico {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.etiqueta.cobro-dia {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.etiqueta.cobro-hora {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+:root[data-perfil="empresa"] .etiqueta.cobro-dia,
+:root[data-perfil="empresa"] .etiqueta.cobro-hora {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+.fila-reserva {
+  border-left: 5px solid var(--borde);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.fila-reserva:has(.estado.confirmada) {
+  border-left-color: #22c55e;
+}
+
+.fila-reserva:has(.estado.pendiente) {
+  border-left-color: #f59e0b;
+}
+
+.fila-reserva:has(.estado.cancelada),
+.fila-reserva:has(.estado.rechazada) {
+  border-left-color: #94a3b8;
+}
+.ficha-empresa {
+  position: relative;
+  overflow: hidden;
+}
+
+.ficha-empresa::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: -150px;
+  right: -80px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 10%);
+}
+
+.ficha-detalle,
+.recuadro,
+.kpi,
+.tarjeta-empresa,
+.datos article {
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.kpi strong {
+  font-family: Sora, "Plus Jakarta Sans", sans-serif;
+}
+
+.precio-grande strong {
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: Sora, "Plus Jakarta Sans", sans-serif;
+}
+
+dialog {
+  border-radius: 24px;
+}
+
+dialog h3 {
+  font-size: 1.3rem;
+}
+
+#vista-reservas > h2,
+#vista-telemetria > h2,
+#vista-publicar h2,
+#vista-panel > h2,
+#vista-empresas > h2,
+#vista-clientes > h2,
+#vista-historial > h2,
+#vista-configuracion > h2 {
+  position: relative;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+#vista-reservas > h2::after,
+#vista-telemetria > h2::after,
+#vista-publicar h2::after,
+#vista-panel > h2::after,
+#vista-empresas > h2::after,
+#vista-clientes > h2::after,
+#vista-historial > h2::after,
+#vista-configuracion > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--degradado);
+}
+
+@media (max-width: 900px) {
+  .menu a span {
+    display: none;
+  }
+}
+
+.categorias span {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+#form-filtros .filtros label {
+  flex: 1 1 120px;
+}
+
+#form-filtros .filtros .ancho {
+  flex: 1.6 1 170px;
+}
+
+.categorias {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categorias span {
+  white-space: nowrap;
+  padding-inline: 0.65rem;
+}
+
+:root[data-perfil="administrador"] .barra .contenedor {
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+}
+
+:root[data-perfil="administrador"] .menu a {
+  padding-inline: 0.5rem;
+  font-size: 0.9rem;
+}
+
+:root[data-perfil="administrador"] #usuario {
+  display: none;
+}
