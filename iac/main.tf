@@ -51,8 +51,9 @@ module "mensajeria" {
     var.correos_verificados,
     [for usuario in var.usuarios_demo : lower(usuario.correo) if usuario.grupo == "administradores"],
   ))
-}
 
+  crear_identidades = var.crear_identidades_ses
+}
 module "catalogo" {
   source = "./modules/catalogo"
 
