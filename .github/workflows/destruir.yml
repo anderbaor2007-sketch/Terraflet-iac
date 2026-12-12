@@ -1,0 +1,66 @@
+name: Destruir
+
+on:
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: Ambiente a destruir
+        type: choice
+        options: [dev, prod]
+        required: true
+      confirmar:
+        description: Escribe el nombre del ambiente para confirmar
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-${{ inputs.ambiente }}
+  cancel-in-progress: false
+
+jobs:
+  confirmar:
+    name: Confirmar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar confirmación
+        env:
+          AMBIENTE: ${{ inputs.ambiente }}
+          CONFIRMACION: ${{ inputs.confirmar }}
+        run: |
+          if [ "$CONFIRMACION" != "$AMBIENTE" ]; then
+            echo "La confirmación debe ser exactamente: $AMBIENTE"
+            exit 1
+          fi
+
+  destruir:
+    name: Destruir ${{ inputs.ambiente }}
+    needs: confirmar
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.ambiente }}
+    env:
+      AMBIENTE: ${{ inputs.ambiente }}
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: ${{ inputs.ambiente }}
+          rol: ${{ inputs.ambiente == 'prod' && vars.ROL_PROD || vars.ROL_DEV }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Quitar la protección de datos
+        working-directory: iac
+        run: terraform apply -input=false -auto-approve -var-file="ambientes/${AMBIENTE}.tfvars" -var=proteger_datos=false
+
+      - name: Destruir
+        working-directory: iac
+        run: terraform destroy -input=false -auto-approve -var-file="ambientes/${AMBIENTE}.tfvars" -var=proteger_datos=false
