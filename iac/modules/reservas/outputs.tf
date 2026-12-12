@@ -5,3 +5,7 @@ output "funciones" {
     module.enviar_correo.nombre,
   ]
 }
+
+output "recuperador" {
+  value = module.recuperar_reservas.nombre
+}

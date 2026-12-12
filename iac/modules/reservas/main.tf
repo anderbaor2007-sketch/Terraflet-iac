@@ -68,15 +68,16 @@ module "confirmar_reserva" {
 module "enviar_correo" {
   source = "../funcion"
 
-  nombre  = "${var.prefijo}-enviar-correo"
-  codigo  = "${var.codigo_funciones}/enviar-correo"
-  timeout = 30
+  nombre      = "${var.prefijo}-enviar-correo"
+  codigo      = "${var.codigo_funciones}/enviar-correo"
+  adicionales = [var.codigo_db]
+  timeout     = 30
 
-  entorno = {
+  entorno = merge(var.escritura.entorno, {
     REMITENTE = var.remitente
-  }
+  })
 
-  permisos = [
+  permisos = concat(var.escritura.permisos, [
     {
       acciones = local.consumo
       recursos = [var.colas["notificaciones"].arn]
@@ -85,7 +86,36 @@ module "enviar_correo" {
       acciones = ["ses:SendEmail"]
       recursos = var.identidades_arn
     },
-  ]
+  ])
+}
+
+module "recuperar_reservas" {
+  source = "../funcion"
+
+  nombre      = "${var.prefijo}-recuperar-reservas"
+  codigo      = "${var.codigo_funciones}/recuperar-reservas"
+  adicionales = [var.codigo_db]
+  timeout     = 30
+
+  entorno = merge(var.lectura.entorno, {
+    COLA_RESULTADOS = var.colas["resultados"].url
+    MINUTOS_LIMITE  = tostring(var.minutos_vencimiento)
+  })
+
+  permisos = concat(var.lectura.permisos, [
+    {
+      acciones = ["sqs:SendMessage"]
+      recursos = [var.colas["resultados"].arn]
+    },
+  ])
+}
+
+module "horario_reservas" {
+  source = "../programada"
+
+  nombre      = "${var.prefijo}-recuperar-reservas"
+  expresion   = "rate(5 minutes)"
+  funcion_arn = module.recuperar_reservas.arn
 }
 
 resource "aws_lambda_event_source_mapping" "cola" {

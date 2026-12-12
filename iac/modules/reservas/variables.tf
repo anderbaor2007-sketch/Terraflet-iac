@@ -20,6 +20,20 @@ variable "escritura" {
   })
 }
 
+variable "lectura" {
+  type = object({
+    entorno = map(string)
+    permisos = list(object({
+      acciones = list(string)
+      recursos = list(string)
+    }))
+  })
+}
+
+variable "minutos_vencimiento" {
+  type = number
+}
+
 variable "colas" {
   type = map(object({
     nombre = string

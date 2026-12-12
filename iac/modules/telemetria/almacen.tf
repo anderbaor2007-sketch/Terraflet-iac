@@ -40,3 +40,25 @@ resource "aws_dynamodb_table" "telemetria" {
     enabled = true
   }
 }
+
+resource "aws_dynamodb_table_item" "registro" {
+  for_each = var.dispositivos
+
+  table_name = aws_dynamodb_table.telemetria.name
+  hash_key   = aws_dynamodb_table.telemetria.hash_key
+  range_key  = aws_dynamodb_table.telemetria.range_key
+
+  item = jsonencode({
+    equipoId  = { S = "#REGISTRO" }
+    timestamp = { S = each.key }
+    empresa   = { S = each.value.empresa }
+    ciudad    = { S = each.value.ciudad }
+  })
+
+  lifecycle {
+    precondition {
+      condition     = contains(keys(var.geocerca.ciudades), each.value.ciudad)
+      error_message = "La ciudad de cada dispositivo debe tener coordenadas en la geocerca."
+    }
+  }
+}
