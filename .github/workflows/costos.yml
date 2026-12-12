@@ -37,6 +37,7 @@ jobs:
         run: infracost diff --path=iac --format=json --compare-to=/tmp/infracost-base.json --out-file=/tmp/infracost.json
 
       - name: Comentar en el PR
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
