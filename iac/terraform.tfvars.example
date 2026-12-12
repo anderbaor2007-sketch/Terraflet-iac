@@ -5,14 +5,16 @@ correos_verificados = []
 
 usuarios_demo = [
   {
+    correo = "admin@ejemplo.com"
+    grupo  = "administradores"
+  },
+  {
     correo     = "empresa@ejemplo.com"
     grupo      = "empresas"
     empresa_id = "EMP-001"
   },
   {
-    correo = "admin@ejemplo.com"
-    grupo  = "administradores"
+    correo = "cliente@ejemplo.com"
+    grupo  = "clientes"
   }
 ]
-
-clave_usuarios_demo = "CambiarEstaClave2026"

@@ -1,0 +1,72 @@
+name: Plan
+
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - "iac/**"
+      - "backend/**"
+      - "frontend/**"
+      - "database/**"
+      - ".github/workflows/plan.yml"
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Terraform plan
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      AMBIENTE: ${{ github.base_ref == 'main' && 'prod' || 'dev' }}
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+     
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: ${{ env.AMBIENTE }}
+          rol: ${{ vars.ROL_PLAN }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Plan
+        id: plan
+        working-directory: iac
+        run: |
+          set +e
+          terraform plan -input=false -no-color -lock=false -var-file="ambientes/${AMBIENTE}.tfvars" -detailed-exitcode > /tmp/plan.txt 2>&1
+          codigo=$?
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          [ "$codigo" -ne 1 ]
+
+      - name: Comentar plan en el PR
+        if: always() && steps.plan.outcome != 'skipped'
+        uses: actions/github-script@v7
+        env:
+          CODIGO: ${{ steps.plan.outputs.codigo }}
+        with:
+          script: |
+            const fs = require('fs');
+            const marca = '<!-- terrafleet-plan -->';
+            let texto = fs.existsSync('/tmp/plan.txt') ? fs.readFileSync('/tmp/plan.txt', 'utf8') : 'Sin salida';
+            if (texto.length > 60000) texto = texto.slice(texto.length - 60000);
+            const estado = {'0': 'Sin cambios', '2': 'Hay cambios por aplicar', '1': 'El plan falló'}[process.env.CODIGO] || 'El plan no terminó';
+            const cuerpo = `${marca}\n### Terraform plan (${process.env.AMBIENTE})\n**${estado}**\n\n<details><summary>Ver plan</summary>\n\n\`\`\`\n${texto}\n\`\`\`\n</details>`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comentarios = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previo = comentarios.find(c => c.body && c.body.startsWith(marca));
+            if (previo) await github.rest.issues.updateComment({ owner, repo, comment_id: previo.id, body: cuerpo });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body: cuerpo });

@@ -2,13 +2,27 @@ data "aws_region" "actual" {}
 
 locals {
   rutas = {
-    buscar    = { metodo = "GET", recurso = "equipos", funcion = "buscar-equipos" }
-    publicar  = { metodo = "POST", recurso = "equipos", funcion = "publicar-equipo" }
-    foto      = { metodo = "POST", recurso = "foto", funcion = "subir-foto" }
-    fechas    = { metodo = "GET", recurso = "disponibilidad_id", funcion = "ver-disponibilidad" }
-    reservar  = { metodo = "POST", recurso = "reservas", funcion = "crear-reserva" }
-    ultima    = { metodo = "GET", recurso = "ultima", funcion = "consultar-telemetria" }
-    recorrido = { metodo = "GET", recurso = "ruta", funcion = "consultar-telemetria" }
+    buscar          = { metodo = "GET", recurso = "equipos", funcion = "buscar-equipos" }
+    publicar        = { metodo = "POST", recurso = "equipos", funcion = "publicar-equipo" }
+    foto            = { metodo = "POST", recurso = "foto", funcion = "subir-foto" }
+    fechas          = { metodo = "GET", recurso = "disponibilidad_id", funcion = "ver-disponibilidad" }
+    reservar        = { metodo = "POST", recurso = "reservas", funcion = "crear-reserva" }
+    reservas        = { metodo = "GET", recurso = "reservas", funcion = "administrar-reservas" }
+    modificar       = { metodo = "PUT", recurso = "reserva_id", funcion = "administrar-reservas" }
+    eliminar        = { metodo = "DELETE", recurso = "reserva_id", funcion = "administrar-reservas" }
+    flota           = { metodo = "GET", recurso = "empresas", funcion = "gestionar-flota" }
+    reglas          = { metodo = "PUT", recurso = "empresa_id", funcion = "gestionar-flota" }
+    editar          = { metodo = "PUT", recurso = "equipo_id", funcion = "gestionar-flota" }
+    retirar         = { metodo = "DELETE", recurso = "equipo_id", funcion = "gestionar-flota" }
+    ultima          = { metodo = "GET", recurso = "ultima", funcion = "consultar-telemetria" }
+    subir_terminos  = { metodo = "POST", recurso = "terminos", funcion = "subir-foto" }
+    ver_terminos    = { metodo = "GET", recurso = "terminos", funcion = "buscar-equipos" }
+    recorrido       = { metodo = "GET", recurso = "ruta", funcion = "consultar-telemetria" }
+    cuentas         = { metodo = "GET", recurso = "cuentas", funcion = "administrar-cuentas" }
+    moderar         = { metodo = "PUT", recurso = "cuenta_id", funcion = "administrar-cuentas" }
+    eliminar_cuenta = { metodo = "DELETE", recurso = "cuenta_id", funcion = "administrar-cuentas" }
+    avisos          = { metodo = "GET", recurso = "notificaciones", funcion = "administrar-cuentas" }
+    leer_avisos     = { metodo = "PUT", recurso = "notificaciones", funcion = "administrar-cuentas" }
   }
 
   recursos = merge(
@@ -27,7 +41,7 @@ resource "aws_api_gateway_rest_api" "este" {
 }
 
 resource "aws_api_gateway_resource" "nivel_1" {
-  for_each = toset(["equipos", "disponibilidad", "reservas", "telemetria"])
+  for_each = toset(["equipos", "disponibilidad", "reservas", "telemetria", "empresas", "cuentas", "notificaciones"])
 
   rest_api_id = aws_api_gateway_rest_api.este.id
   parent_id   = aws_api_gateway_rest_api.este.root_resource_id
@@ -39,6 +53,9 @@ resource "aws_api_gateway_resource" "nivel_2" {
     equipo_id         = "equipos"
     disponibilidad_id = "disponibilidad"
     telemetria_id     = "telemetria"
+    reserva_id        = "reservas"
+    empresa_id        = "empresas"
+    cuenta_id         = "cuentas"
   }
 
   rest_api_id = aws_api_gateway_rest_api.este.id
@@ -48,9 +65,10 @@ resource "aws_api_gateway_resource" "nivel_2" {
 
 resource "aws_api_gateway_resource" "nivel_3" {
   for_each = {
-    foto   = "equipo_id"
-    ultima = "telemetria_id"
-    ruta   = "telemetria_id"
+    foto     = "equipo_id"
+    terminos = "empresa_id"
+    ultima   = "telemetria_id"
+    ruta     = "telemetria_id"
   }
 
   rest_api_id = aws_api_gateway_rest_api.este.id
@@ -92,6 +110,7 @@ resource "aws_lambda_permission" "api" {
   statement_id  = "api-${each.key}"
   action        = "lambda:InvokeFunction"
   function_name = var.funciones[each.value.funcion].nombre
+  qualifier     = "vivo"
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.este.execution_arn}/*/${each.value.metodo}${replace(local.recursos[each.value.recurso].path, "{id}", "*")}"
 }

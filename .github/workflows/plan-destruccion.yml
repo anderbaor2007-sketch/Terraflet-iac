@@ -1,0 +1,45 @@
+name: Plan de destrucción
+
+on:
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: Ambiente a revisar
+        type: choice
+        options: [dev, prod]
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    name: Qué se destruiría en ${{ inputs.ambiente }}
+    runs-on: ubuntu-latest
+    env:
+      AMBIENTE: ${{ inputs.ambiente }}
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: ${{ inputs.ambiente }}
+          rol: ${{ vars.ROL_PLAN }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Plan de destrucción
+        working-directory: iac
+        run: |
+          terraform plan -destroy -input=false -no-color -lock=false -var-file="ambientes/${AMBIENTE}.tfvars" -var=proteger_datos=false | tee /tmp/plan.txt
+          {
+            echo "### Se destruiría en ${AMBIENTE}"
+            echo '```'
+            tail -n 40 /tmp/plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

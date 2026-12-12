@@ -1,0 +1,278 @@
+.vista {
+  animation: aparecer 0.45s ease both;
+}
+
+.portada {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  min-height: 70vh;
+  padding-block: 3rem;
+}
+
+.portada > div:first-child {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--suave);
+  font-size: 0.88rem;
+}
+
+.etiqueta i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulso 1.8s infinite;
+}
+
+.bajada {
+  max-width: 34rem;
+  color: var(--suave);
+  font-size: 1.1rem;
+}
+
+.escena {
+  position: relative;
+  padding-block: 3.5rem;
+  background: radial-gradient(circle, rgb(56 189 248 / 28%), transparent 68%);
+}
+
+.flotante {
+  position: absolute;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.8rem 1.1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  animation: flotar 5s ease-in-out infinite;
+}
+
+.flotante b {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: var(--tenue);
+  color: var(--acento);
+  font-size: 1.2rem;
+}
+
+.flotante div {
+  display: grid;
+  font-size: 0.9rem;
+}
+
+.flotante span {
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+.arriba {
+  top: 0;
+  left: 0;
+}
+
+.medio {
+  bottom: 0;
+  right: 0;
+  animation-delay: -1.6s;
+}
+
+.abajo {
+  bottom: 0;
+  left: 0;
+  animation-delay: -3.2s;
+}
+
+.excavadora {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.excavadora .cuerpo {
+  fill: rgb(59 130 246 / 14%);
+  stroke: #2f7df0;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.excavadora .vidrio {
+  fill: rgb(148 163 184 / 25%);
+  stroke: #94a3b8;
+  stroke-width: 4;
+}
+
+.excavadora .piston {
+  stroke: #64748b;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.excavadora .dientes {
+  fill: none;
+  stroke: #2f7df0;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.excavadora .perno {
+  fill: #38bdf8;
+}
+
+.excavadora .oruga {
+  fill: rgb(59 130 246 / 10%);
+  stroke: #1d4ed8;
+  stroke-width: 6;
+}
+
+.excavadora .ruedas circle {
+  fill: #0f1b33;
+  stroke: #38bdf8;
+  stroke-width: 7;
+  stroke-dasharray: 22 11;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girar 4s linear infinite;
+}
+
+.excavadora .suelo {
+  stroke: #94a3b8;
+  stroke-width: 3;
+  stroke-dasharray: 8 14;
+  animation: avanzar 1.6s linear infinite;
+}
+
+.excavadora .sombra {
+  fill: rgb(37 99 235 / 12%);
+}
+
+.excavadora .brazo {
+  transform-origin: 302px 223px;
+  animation: brazo 6s ease-in-out infinite;
+}
+
+.excavadora .antebrazo {
+  transform-origin: 442px 55px;
+  animation: antebrazo 6s ease-in-out infinite;
+}
+
+.excavadora .cucharon {
+  transform-origin: 532px 152px;
+  animation: cucharon 6s ease-in-out infinite;
+}
+
+.sobretitulo {
+  margin-bottom: 0.4rem;
+  color: var(--acento);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.pasos article {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+}
+
+.pasos b {
+  color: var(--acento);
+  font-size: 2.6rem;
+}
+
+.pasos p,
+.panel form > p,
+footer p {
+  color: var(--suave);
+}
+
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s, transform 0.6s, box-shadow 0.3s;
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.revelar.visible:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra);
+}
+
+.dividida {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 75px);
+}
+
+.dividida aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 3rem clamp(1.5rem, 4vw, 4rem);
+  border-right: 1px solid var(--borde);
+  background: radial-gradient(circle at 15% 15%, rgb(56 189 248 / 22%), transparent 55%),
+    radial-gradient(circle at 90% 90%, rgb(37 99 235 / 18%), transparent 50%);
+}
+
+.dividida aside > p {
+  max-width: 28rem;
+  color: var(--suave);
+}
+
+.dividida aside .dibujo {
+  width: min(460px, 100%);
+  margin: auto auto 0;
+}
+
+.beneficios {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.75rem;
+  border-radius: 8px;
+  background: var(--tenue);
+  color: var(--acento);
+  font-weight: 700;
+}

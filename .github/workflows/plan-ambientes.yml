@@ -1,0 +1,43 @@
+name: Plan por ambiente
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    name: Plan de ${{ matrix.ambiente }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ambiente: [dev, prod]
+    env:
+      AMBIENTE: ${{ matrix.ambiente }}
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: ${{ matrix.ambiente }}
+          rol: ${{ vars.ROL_PLAN }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Plan
+        working-directory: iac
+        run: |
+          terraform plan -input=false -no-color -lock=false -var-file="ambientes/${AMBIENTE}.tfvars" | tee /tmp/plan.txt
+          {
+            echo "### Plan de ${AMBIENTE}"
+            echo '```'
+            tail -n 200 /tmp/plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

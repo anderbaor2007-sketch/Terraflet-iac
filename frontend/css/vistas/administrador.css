@@ -1,0 +1,470 @@
+.cuenta-regresiva {
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cuenta-regresiva strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.reloj {
+  color: #b45309;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+button.peligro-lleno {
+  background: #b91c1c;
+  box-shadow: none;
+}
+
+.consola-kpis {
+  padding: 1.2rem 1.6rem 0;
+}
+
+.notificaciones {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 360px;
+  overflow: auto;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notificaciones li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.8rem;
+  border-left: 4px solid #cbd5e1;
+  border-radius: 8px;
+  background: var(--fondo);
+  font-size: 0.88rem;
+}
+
+.notificaciones li.nueva {
+  background: var(--tenue);
+}
+
+.notificaciones li[data-tipo="cliente"] {
+  border-color: #2563eb;
+}
+
+.notificaciones li[data-tipo="empresa"] {
+  border-color: #7c3aed;
+}
+
+.notificaciones li[data-tipo="equipo"] {
+  border-color: #f59e0b;
+}
+
+.notificaciones li[data-tipo="cuenta"] {
+  border-color: #b91c1c;
+}
+
+.recuadro h3 + button {
+  margin: 0.4rem 0 0;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.rendimiento.cuentas td {
+  vertical-align: middle;
+  font-size: 0.84rem;
+}
+
+.rendimiento.cuentas .acciones {
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rendimiento.cuentas .acciones button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.76rem;
+}
+
+.recuadro .rendimiento.cuentas {
+  display: block;
+  overflow-x: auto;
+}
+
+.estado-cuenta {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.estado-cuenta.activa {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado-cuenta.congelada {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.estado-cuenta.eliminada,
+.estado-cuenta[class*="sin"] {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.politica {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--suave);
+  font-size: 0.88rem;
+}
+
+.panel-empresa {
+  margin-top: 1.5rem;
+}
+
+#dialogo-cuenta optgroup {
+  font-weight: 700;
+}
+.campana {
+  position: relative;
+}
+
+#campana {
+  position: relative;
+}
+
+#campana svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#contador-campana {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+}
+
+.desplegable {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 20;
+  width: min(380px, 90vw);
+  padding: 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--superficie);
+  box-shadow: 0 18px 40px -16px rgb(15 23 42 / 40%);
+}
+
+.desplegable-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+#items-campana {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 60vh;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#items-campana li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.7rem;
+  border-left: 4px solid #cbd5e1;
+  border-radius: 8px;
+  background: var(--fondo);
+  font-size: 0.84rem;
+}
+
+#items-campana li.nueva {
+  background: var(--tenue);
+  font-weight: 600;
+}
+
+#items-campana li[data-tipo="cliente"] {
+  border-color: #2563eb;
+}
+
+#items-campana li[data-tipo="empresa"] {
+  border-color: #7c3aed;
+}
+
+#items-campana li[data-tipo="equipo"] {
+  border-color: #f59e0b;
+}
+
+#items-campana li[data-tipo="cuenta"] {
+  border-color: #b91c1c;
+}
+
+.consola .graficos {
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: 1.4rem;
+}
+
+.consola .recuadro.todo {
+  grid-column: 1 / -1;
+}
+
+.rejilla-empresas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+
+.tarjeta-empresa {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.3rem;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--superficie);
+  cursor: pointer;
+  animation: aparecer 0.5s ease backwards;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tarjeta-empresa:hover,
+.tarjeta-empresa:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+  outline: none;
+}
+
+.cabeza-empresa {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.cabeza-empresa b {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 12px;
+  background: var(--degradado);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.cabeza-empresa h3 {
+  flex: 1;
+  font-size: 1.3rem;
+}
+
+.tarjeta-empresa dl,
+.ajustes dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.tarjeta-empresa dt,
+.ajustes dt {
+  color: var(--suave);
+}
+
+.tarjeta-empresa dd,
+.ajustes dd {
+  margin: 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.tarjeta-empresa .ir {
+  color: var(--acento);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.acciones-empresa {
+  margin: 1rem 0 0.5rem;
+}
+
+#lista-clientes {
+  margin-top: 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--superficie);
+  overflow-x: auto;
+}
+
+.ajustes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+
+.ajustes .recuadro {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1.2rem 1.4rem;
+}
+
+.ajustes .recuadro > button {
+  justify-self: start;
+}
+
+.columnas-motivos {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.columnas-motivos h4 {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .consola .graficos,
+  .ajustes {
+    grid-template-columns: 1fr;
+  }
+}
+:root[data-perfil="administrador"] .menu [data-enlace="panel"] { order: 1; }
+:root[data-perfil="administrador"] .menu [data-enlace="empresas"] { order: 2; }
+:root[data-perfil="administrador"] .menu [data-enlace="clientes"] { order: 3; }
+:root[data-perfil="administrador"] .menu [data-enlace="reservas"] { order: 4; }
+:root[data-perfil="administrador"] .menu [data-enlace="historial"] { order: 5; }
+:root[data-perfil="administrador"] .menu [data-enlace="configuracion"] { order: 6; }
+
+.ver-todas {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--acento);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.historial {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+
+.historial .recuadro {
+  padding: 1.2rem 1.4rem;
+}
+
+.historial .rendimiento {
+  display: block;
+  overflow-x: auto;
+  margin-top: 0.6rem;
+}
+
+.filtros-historial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.filtros-historial button {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.filtros-historial button.activo {
+  background: var(--degradado);
+  border-color: transparent;
+  color: #fff;
+}
+
+.linea-tiempo {
+  max-height: 520px;
+}
+
+.linea-tiempo li {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.7rem;
+}
+
+.linea-tiempo li small {
+  grid-column: 2;
+}
+
+.notificaciones li[data-tipo="reserva"],
+#items-campana li[data-tipo="aviso"] {
+  border-color: #15803d;
+}
+
+.estado-cuenta.accion-advertencia {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.estado-cuenta.accion-congelamiento {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.estado-cuenta.accion-reactivacion {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado-cuenta.accion-eliminacion,
+.estado-cuenta.accion-cancelacion {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.estado-cuenta.accion-modificacion {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.estado-cuenta[class*="accion-"] {
+  text-transform: none;
+}
+
+:root[data-perfil="administrador"] .menu {
+  flex-wrap: nowrap;
+  gap: 0.1rem;
+}
+
+:root[data-perfil="administrador"] .menu a {
+  padding-inline: 0.55rem;
+  font-size: 0.93rem;
+}
+
+#usuario {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

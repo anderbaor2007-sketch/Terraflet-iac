@@ -17,3 +17,11 @@ variable "correo_empresa" {
 variable "proteger" {
   type = bool
 }
+
+variable "instancias" {
+  type = number
+}
+
+variable "capacidad_maxima" {
+  type = number
+}

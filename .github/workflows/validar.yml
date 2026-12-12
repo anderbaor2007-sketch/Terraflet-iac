@@ -1,0 +1,61 @@
+name: Validar
+
+on:
+  pull_request:
+    branches: [development, main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform fmt y validate
+    runs-on: ubuntu-latest
+    env:
+      TF_VAR_correo_remitente: ci@example.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+
+      - name: Formato
+        run: terraform fmt -check -recursive -diff
+        working-directory: iac
+
+      - name: Validar proyecto
+        working-directory: iac
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: Validar bootstrap
+        working-directory: iac/bootstrap
+        run: |
+          terraform init -input=false
+          terraform validate
+
+  python:
+    name: Python lint y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar ruff
+        run: pip install ruff
+
+      - name: Lint
+        run: ruff check backend simulador
+
+      - name: Compilar
+        run: python -m compileall -q backend simulador
+
+      - name: Pruebas unitarias
+        run: python -m unittest discover -s backend/pruebas -v

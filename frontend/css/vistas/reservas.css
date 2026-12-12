@@ -1,0 +1,125 @@
+.tabla-reservas {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.cabecera-reservas,
+.fila-reserva {
+  display: grid;
+  grid-template-columns: 112px 1.3fr 2fr 1.5fr 110px minmax(120px, auto);
+  gap: 1rem;
+  align-items: center;
+}
+
+.tabla-reservas[data-perfil="cliente"] .cabecera-reservas,
+.tabla-reservas[data-perfil="cliente"] .fila-reserva {
+  grid-template-columns: 112px 2fr 1.6fr 110px minmax(120px, auto);
+}
+
+.cabecera-reservas {
+  margin-top: 1.2rem;
+  padding: 0 1.2rem;
+  color: var(--suave);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fila-reserva {
+  padding: 0.9rem 1.2rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  animation: aparecer 0.4s ease backwards;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.fila-reserva:hover {
+  box-shadow: var(--sombra);
+  transform: translateY(-1px);
+}
+
+.fila-reserva div {
+  display: grid;
+  min-width: 0;
+}
+
+.fila-reserva span,
+.fila-reserva strong {
+  overflow-wrap: anywhere;
+}
+
+.fila-reserva small {
+  color: var(--suave);
+  font-size: 0.78rem;
+}
+
+.fila-reserva .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: end;
+}
+
+.fila-reserva .acciones button {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.estado {
+  justify-self: start;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.estado.confirmada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado.pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.estado.cancelada,
+.estado.rechazada {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+[data-tema="oscuro"] .estado.confirmada {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+[data-tema="oscuro"] .estado.pendiente {
+  background: #78350f;
+  color: #fde68a;
+}
+
+[data-tema="oscuro"] .estado.cancelada,
+[data-tema="oscuro"] .estado.rechazada {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+@media (max-width: 900px) {
+  .cabecera-reservas {
+    display: none;
+  }
+
+  .fila-reserva,
+  .tabla-reservas[data-perfil="cliente"] .fila-reserva {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fila-reserva .acciones {
+    grid-column: 1 / -1;
+    justify-content: start;
+  }
+}

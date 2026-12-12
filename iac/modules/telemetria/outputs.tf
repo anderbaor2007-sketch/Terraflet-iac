@@ -8,11 +8,18 @@ output "funciones_api" {
 }
 
 output "funciones" {
-  value = [module.procesar.nombre, module.consultar.nombre]
+  value = [module.procesar.nombre, module.consultar.nombre, module.revisar_senal.nombre]
 }
 
 output "stream_nombre" {
   value = aws_kinesis_stream.telemetria.name
+}
+
+output "registro" {
+  value = {
+    nombre = aws_dynamodb_table.telemetria.name
+    arn    = aws_dynamodb_table.telemetria.arn
+  }
 }
 
 output "tabla" {
@@ -27,10 +34,12 @@ output "simulador" {
   value = {
     endpoint = data.aws_iot_endpoint.datos.endpoint_address
     tema     = "${var.prefijo}/equipos"
-    geocerca = var.geocerca
+    radio_km = var.geocerca.radio_km
     equipos = {
-      for equipo, empresa in var.dispositivos : equipo => {
-        empresa_id  = empresa
+      for equipo, dato in var.dispositivos : equipo => {
+        empresa_id  = dato.empresa
+        latitud     = var.geocerca.ciudades[dato.ciudad].latitud
+        longitud    = var.geocerca.ciudades[dato.ciudad].longitud
         certificado = aws_iot_certificate.equipo[equipo].certificate_pem
         llave       = aws_iot_certificate.equipo[equipo].private_key
       }

@@ -18,6 +18,10 @@ variable "codigo_db" {
   type = string
 }
 
+variable "codigo_cancela" {
+  type = string
+}
+
 variable "codigo_api" {
   type = string
 }
@@ -48,6 +52,36 @@ variable "cola_reservas" {
     arn    = string
     url    = string
   })
+}
+
+variable "cola_notificaciones" {
+  type = object({
+    nombre = string
+    arn    = string
+    url    = string
+  })
+}
+
+variable "usuarios" {
+  type = object({
+    id  = string
+    arn = string
+  })
+}
+
+variable "minutos_vencimiento" {
+  type = number
+}
+
+variable "telemetria" {
+  type = object({
+    nombre = string
+    arn    = string
+  })
+}
+
+variable "monto_maximo" {
+  type = number
 }
 
 variable "distribucion_arn" {

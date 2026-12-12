@@ -1,0 +1,101 @@
+name: Desplegar prod
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "iac/**"
+      - "backend/**"
+      - "frontend/**"
+      - "database/**"
+      - ".github/workflows/desplegar-prod.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-prod
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    uses: ./.github/workflows/validar.yml
+
+  plan:
+    name: Plan de prod
+    needs: validar
+    runs-on: ubuntu-latest
+    env:
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: prod
+          rol: ${{ vars.ROL_PLAN }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Plan
+        working-directory: iac
+        run: |
+          terraform plan -input=false -no-color -lock=false -var-file=ambientes/prod.tfvars | tee /tmp/plan.txt
+          {
+            echo '### Plan de prod'
+            echo '```'
+            tail -n 200 /tmp/plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  desplegar:
+    name: Aplicar en prod
+    needs: plan
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.salida.outputs.url }}
+    environment:
+      name: prod
+      url: ${{ steps.salida.outputs.url }}
+    env:
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: prod
+          rol: ${{ vars.ROL_PROD }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Plan
+        working-directory: iac
+        run: terraform plan -input=false -no-color -var-file=ambientes/prod.tfvars -out=plan.tfplan
+
+      - name: Aplicar
+        working-directory: iac
+        run: terraform apply -input=false -auto-approve plan.tfplan
+
+      - name: Dirección de la aplicación
+        id: salida
+        working-directory: iac
+        run: |
+          url=$(terraform output -raw url_aplicacion)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Aplicación prod: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  verificar:
+    name: Verificar prod
+    needs: desplegar
+    uses: ./.github/workflows/smoke-test.yml
+    with:
+      url: ${{ needs.desplegar.outputs.url }}

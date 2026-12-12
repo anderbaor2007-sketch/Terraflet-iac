@@ -2,8 +2,10 @@ from api import (
     ErrorApi,
     controlador,
     cuerpo_json,
+    datos_equipo,
     es_administrador,
     es_empresa,
+    rechazar_duplicado,
     responder,
     texto_requerido,
     usuario,
@@ -20,24 +22,20 @@ def handler(evento, contexto):
     empresa_id = (
         texto_requerido(datos, "empresaId", 64) if es_administrador(persona) else persona["empresa_id"]
     )
-    campos = {campo: texto_requerido(datos, campo) for campo in ("nombre", "categoria", "marca", "ciudad")}
-    descripcion = datos.get("descripcion") or ""
-    tarifa = datos.get("tarifaDia")
-    if not isinstance(descripcion, str) or len(descripcion) > 1000:
-        raise ErrorApi(400, "La descripción admite hasta 1000 caracteres")
-    if isinstance(tarifa, bool) or not isinstance(tarifa, (int, float)) or not 0 < tarifa <= 1000000:
-        raise ErrorApi(400, "tarifaDia debe ser un número mayor que cero")
-    if not consultar("SELECT id FROM empresas WHERE id = :id", [parametro("id", empresa_id)]):
+    campos, tarifa = datos_equipo(datos)
+    empresa = consultar("SELECT suspendida FROM empresas WHERE id = :id", [parametro("id", empresa_id)])
+    if not empresa:
         raise ErrorApi(404, "La empresa no está registrada")
+    if empresa[0]["suspendida"]:
+        raise ErrorApi(409, "La empresa está congelada y no puede publicar equipos")
     parametros = [parametro(nombre, valor) for nombre, valor in campos.items()]
-    parametros += [
-        parametro("empresa", empresa_id),
-        parametro("tarifa", f"{tarifa:.2f}", "DECIMAL"),
-        parametro("descripcion", descripcion.strip()),
-    ]
-    creado = consultar(
-        "INSERT INTO equipos (empresa_id, nombre, categoria, marca, ciudad, tarifa_dia, descripcion) "
-        "VALUES (:empresa, :nombre, :categoria, :marca, :ciudad, :tarifa, :descripcion) RETURNING id",
-        parametros,
-    )
+    parametros += [parametro("empresa", empresa_id), parametro("tarifa", tarifa, "DECIMAL")]
+    try:
+        creado = consultar(
+            "INSERT INTO equipos (empresa_id, nombre, categoria, marca, ciudad, tarifa_dia, unidad, con_operador, descripcion) "
+            "VALUES (:empresa, :nombre, :categoria, :marca, :ciudad, :tarifa, :unidad, :con_operador, :descripcion) RETURNING id",
+            parametros,
+        )
+    except Exception as error:
+        rechazar_duplicado(error)
     return responder(201, {"id": creado[0]["id"]})

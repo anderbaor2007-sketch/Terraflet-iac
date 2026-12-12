@@ -1,0 +1,44 @@
+name: Costos
+
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - "iac/**"
+      - ".github/workflows/costos.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  infracost:
+    name: Infracost
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      TF_VAR_correo_remitente: ci@example.com
+      TF_VAR_instancias_aurora: ${{ github.base_ref == 'main' && '2' || '1' }}
+    steps:
+      - uses: infracost/actions/setup@v3
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+
+      - name: Costo de la rama base
+        run: infracost breakdown --path=iac --format=json --out-file=/tmp/infracost-base.json
+
+      - uses: actions/checkout@v4
+
+      - name: Diferencia de costo
+        run: infracost diff --path=iac --format=json --compare-to=/tmp/infracost-base.json --out-file=/tmp/infracost.json
+
+      - name: Comentar en el PR
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: infracost comment github --path=/tmp/infracost.json --repo="$GITHUB_REPOSITORY" --github-token="$GITHUB_TOKEN" --pull-request="$PR" --behavior=update
