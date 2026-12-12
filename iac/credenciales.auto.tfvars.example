@@ -1,0 +1,5 @@
+claves_usuarios = {
+  "admin@ejemplo.com"   = "Escribe-Aqui-1"
+  "empresa@ejemplo.com" = "Escribe-Aqui-2"
+  "cliente@ejemplo.com" = "Escribe-Aqui-3"
+}

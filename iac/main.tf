@@ -8,6 +8,7 @@ locals {
   codigo_funciones = "${local.backend}/funciones"
   codigo_db        = "${local.backend}/comun/db.py"
   codigo_api       = "${local.backend}/comun/api.py"
+  codigo_cancela   = "${local.backend}/comun/cancelacion.py"
 
   etiquetas = {
     Proyecto = var.proyecto
@@ -19,9 +20,14 @@ locals {
 module "identidad" {
   source = "./modules/identidad"
 
-  prefijo  = local.prefijo
-  usuarios = var.usuarios_demo
-  clave    = var.clave_usuarios_demo
+  prefijo          = local.prefijo
+  codigo_funciones = local.codigo_funciones
+  codigo_db        = local.codigo_db
+  escritura        = module.datos.escritura
+  remitente        = var.correo_remitente
+  identidades_arn  = module.mensajeria.identidades_arn
+  usuarios         = var.usuarios_demo
+  claves           = var.claves_usuarios
 }
 
 module "datos" {
@@ -32,6 +38,8 @@ module "datos" {
   ruta_sql         = "${path.root}/../database"
   correo_empresa   = var.correo_remitente
   proteger         = var.proteger_datos
+  instancias       = var.instancias_aurora
+  capacidad_maxima = var.aurora_capacidad_max
 }
 
 module "mensajeria" {
@@ -41,23 +49,30 @@ module "mensajeria" {
   correos = distinct(concat(
     [var.correo_remitente],
     var.correos_verificados,
+    [for usuario in var.usuarios_demo : lower(usuario.correo) if usuario.grupo == "administradores"],
   ))
 }
 
 module "catalogo" {
   source = "./modules/catalogo"
 
-  prefijo          = local.prefijo
-  sufijo           = local.sufijo
-  proteger         = var.proteger_datos
-  codigo_funciones = local.codigo_funciones
-  codigo_db        = local.codigo_db
-  codigo_api       = local.codigo_api
-  lectura          = module.datos.lectura
-  escritura        = module.datos.escritura
-  cola_reservas    = module.mensajeria.colas["reservas"]
-  distribucion_arn = module.acceso.distribucion_arn
-  origen_web       = module.acceso.origenes
+  prefijo             = local.prefijo
+  sufijo              = local.sufijo
+  proteger            = var.proteger_datos
+  codigo_funciones    = local.codigo_funciones
+  codigo_db           = local.codigo_db
+  codigo_api          = local.codigo_api
+  codigo_cancela      = local.codigo_cancela
+  lectura             = module.datos.lectura
+  escritura           = module.datos.escritura
+  cola_reservas       = module.mensajeria.colas["reservas"]
+  cola_notificaciones = module.mensajeria.colas["notificaciones"]
+  usuarios            = { id = module.identidad.user_pool_id, arn = module.identidad.user_pool_arn }
+  minutos_vencimiento = var.minutos_vencimiento
+  monto_maximo        = var.monto_maximo
+  telemetria          = module.telemetria.registro
+  distribucion_arn    = module.acceso.distribucion_arn
+  origen_web          = module.acceso.origenes
 }
 
 module "reservas" {
@@ -67,6 +82,8 @@ module "reservas" {
   codigo_funciones    = local.codigo_funciones
   codigo_db           = local.codigo_db
   escritura           = module.datos.escritura
+  lectura             = module.datos.lectura
+  minutos_vencimiento = var.minutos_vencimiento
   colas               = module.mensajeria.colas
   remitente           = var.correo_remitente
   identidades_arn     = module.mensajeria.identidades_arn
@@ -132,5 +149,6 @@ module "observabilidad" {
     [for f in values(module.catalogo.funciones) : f.nombre],
     module.reservas.funciones,
     module.telemetria.funciones,
+    [module.reservas.recuperador, module.catalogo.validador, module.identidad.validador],
   )
 }
