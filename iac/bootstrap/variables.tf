@@ -11,10 +11,10 @@ variable "proyecto" {
 variable "repositorio" {
   description = "Repositorio de GitHub con mayúsculas y minúsculas exactas, como dueño/nombre"
   type        = string
-  default     = "anderbaor2007-sketch/Terraflet-iac"
+  default     = "anderbaor2007-sketch@297744286/Terraflet-iac@1482923495"
 
   validation {
-    condition     = can(regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", var.repositorio))
+    condition     = can(regex("^[A-Za-z0-9_.@-]+/[A-Za-z0-9_.@-]+$", var.repositorio))
     error_message = "repositorio debe tener la forma dueño/nombre."
   }
 }
