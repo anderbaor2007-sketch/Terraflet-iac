@@ -54,6 +54,7 @@ module "mensajeria" {
 
   crear_identidades = var.crear_identidades_ses
 }
+
 module "catalogo" {
   source = "./modules/catalogo"
 
