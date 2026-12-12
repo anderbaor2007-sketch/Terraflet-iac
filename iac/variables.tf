@@ -32,6 +32,11 @@ variable "correos_verificados" {
   default = []
 }
 
+variable "crear_identidades_ses" {
+  type    = bool
+  default = true
+}
+
 variable "usuarios_demo" {
   type = list(object({
     correo     = string
