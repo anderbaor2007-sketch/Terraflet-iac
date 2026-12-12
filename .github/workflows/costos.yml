@@ -24,14 +24,14 @@ jobs:
         with:
           api-key: ${{ secrets.INFRACOST_API_KEY }}
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.ref }}
 
       - name: Costo de la rama base
         run: infracost breakdown --path=iac --format=json --out-file=/tmp/infracost-base.json
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Diferencia de costo
         run: infracost diff --path=iac --format=json --compare-to=/tmp/infracost-base.json --out-file=/tmp/infracost.json

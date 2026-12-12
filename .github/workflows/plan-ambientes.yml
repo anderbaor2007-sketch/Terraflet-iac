@@ -22,7 +22,7 @@ jobs:
       TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
       TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/preparar-terraform
         with:

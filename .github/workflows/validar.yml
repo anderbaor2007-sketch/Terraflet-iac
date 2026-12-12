@@ -15,7 +15,7 @@ jobs:
     env:
       TF_VAR_correo_remitente: ci@example.com
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -42,7 +42,7 @@ jobs:
     name: Python lint y pruebas
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
