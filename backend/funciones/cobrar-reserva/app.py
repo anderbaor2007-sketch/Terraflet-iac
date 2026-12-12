@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import time
 import urllib.error
 import urllib.request
 from decimal import Decimal
@@ -21,7 +22,11 @@ def credencial():
 def cobrar(pedido):
     url = os.environ.get("PASARELA_URL", "")
     clave = credencial()
+    if time.time() > pedido.get("vence", float("inf")):
+        return False, "VENCIDA"
     if not url:
+        if pedido["tokenPago"] == "tok_sin_respuesta":
+            raise TimeoutError("la pasarela no responde")
         aprobado = pedido["tokenPago"] != "tok_rechazado"
         return aprobado, f"SIM-{pedido['reservaId']}"
     solicitud = urllib.request.Request(
