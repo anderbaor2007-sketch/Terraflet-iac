@@ -176,3 +176,8 @@ variable "zona_id" {
   type    = string
   default = ""
 }
+
+variable "crear_identidades" {
+  type    = bool
+  default = true
+}
