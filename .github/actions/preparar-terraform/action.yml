@@ -1,0 +1,37 @@
+name: Preparar Terraform
+description: Instala Terraform, asume el rol de AWS por OIDC e inicializa el estado remoto del ambiente
+
+inputs:
+  ambiente:
+    description: dev o prod
+    required: true
+  rol:
+    description: ARN del rol de AWS que asume el job
+    required: true
+  region:
+    description: Región de AWS
+    required: true
+  bucket:
+    description: Bucket S3 con el estado remoto
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: 1.12.2
+        terraform_wrapper: false
+
+    - uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: ${{ inputs.rol }}
+        aws-region: ${{ inputs.region }}
+
+    - name: Inicializar estado remoto
+      shell: bash
+      working-directory: iac
+      env:
+        AMBIENTE: ${{ inputs.ambiente }}
+        BUCKET: ${{ inputs.bucket }}
+      run: terraform init -input=false -backend-config="ambientes/${AMBIENTE}.backend.hcl" -backend-config="bucket=${BUCKET}"
