@@ -1,0 +1,63 @@
+.panel {
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.panel form {
+  display: grid;
+  gap: 1rem;
+  width: min(420px, 100%);
+  animation: aparecer 0.45s ease both;
+}
+
+.pie-formulario {
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.clave {
+  position: relative;
+  display: block;
+}
+
+.clave input {
+  padding-right: 5rem;
+}
+
+.clave .ver {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  translate: 0 -50%;
+  padding: 0.3rem 0.7rem;
+  background: var(--tenue);
+  color: var(--acento);
+  font-size: 0.78rem;
+  box-shadow: none;
+}
+
+.clave .ver:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.requisitos {
+  margin: -0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--suave);
+  font-size: 0.82rem;
+}
+
+.requisitos li::before {
+  content: "• ";
+}
+
+.requisitos li.cumple {
+  color: var(--exito);
+}
+
+.requisitos li.cumple::before {
+  content: "✓ ";
+}

@@ -1,0 +1,279 @@
+:root {
+  --fondo: #f5f8fe;
+  --superficie: #ffffff;
+  --tinta: #0f1b33;
+  --suave: #55648a;
+  --borde: #dbe4f5;
+  --acento: #2563eb;
+  --acento-fuerte: #1d4ed8;
+  --celeste: #38bdf8;
+  --tenue: #e8f0ff;
+  --exito: #15803d;
+  --degradado: linear-gradient(110deg, #1d4ed8, #2f8cf0 60%, #38bdf8);
+  --sombra: 0 12px 30px -14px rgb(29 78 216 / 35%);
+}
+
+:root[data-tema="oscuro"] {
+  --fondo: #0a1224;
+  --superficie: #121d36;
+  --tinta: #eaf1ff;
+  --suave: #9fb0d4;
+  --borde: #24345c;
+  --acento: #60a5fa;
+  --acento-fuerte: #93c5fd;
+  --tenue: #172a52;
+  --exito: #4ade80;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--fondo);
+  color: var(--tinta);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.definiciones {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+h1,
+h2,
+h3,
+.marca,
+.pasos b {
+  font-family: Sora, "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+em {
+  display: block;
+  font-style: normal;
+  background: var(--degradado);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo 6s ease-in-out infinite alternate;
+}
+
+a {
+  color: var(--acento);
+}
+
+main {
+  flex: 1;
+}
+
+.contenedor {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.bloque {
+  padding-block: 2.5rem;
+}
+
+button,
+.boton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--degradado);
+  color: #fff;
+  font: 600 0.92rem "Plus Jakarta Sans", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+button:hover:not(:disabled),
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgb(29 78 216 / 55%);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.secundario,
+.icono {
+  background: var(--superficie);
+  border-color: var(--borde);
+  color: var(--tinta);
+  box-shadow: none;
+}
+
+.grande {
+  padding: 0.9rem 1.7rem;
+  font-size: 1rem;
+}
+
+.icono {
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 4px rgb(59 130 246 / 20%);
+}
+
+input:user-invalid {
+  border-color: #dc2626;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+small {
+  color: var(--suave);
+  font-weight: 400;
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--fondo) 82%, transparent);
+  border-bottom: 1px solid var(--borde);
+  backdrop-filter: blur(12px);
+}
+
+.barra .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.9rem;
+  align-items: center;
+  padding-block: 0.85rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.marca span {
+  margin-left: -0.6rem;
+  color: var(--acento);
+}
+
+.marca svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  filter: drop-shadow(0 6px 10px rgb(37 99 235 / 35%));
+  transition: transform 0.3s;
+}
+
+.marca:hover svg {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.menu,
+.cuenta,
+.acciones,
+.paginas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.menu {
+  flex: 1;
+}
+
+.menu a {
+  white-space: nowrap;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--suave);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a.activo {
+  background: var(--tenue);
+  color: var(--tinta);
+}
+
+#usuario {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
