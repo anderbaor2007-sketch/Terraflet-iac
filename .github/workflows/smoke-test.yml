@@ -1,0 +1,43 @@
+name: Smoke test
+
+on:
+  workflow_call:
+    inputs:
+      url:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Dirección de la aplicación, por ejemplo https://xxxx.cloudfront.net
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  humo:
+    name: Smoke test
+    runs-on: ubuntu-latest
+    env:
+      URL: ${{ inputs.url }}
+    steps:
+      - name: La página principal responde
+        run: |
+          curl -fsS --retry 12 --retry-delay 15 --retry-all-errors -o inicio.html "$URL/"
+          grep -q "TerraFleet" inicio.html
+
+      - name: Los archivos del sitio se publicaron
+        run: |
+          curl -fsS -o /dev/null "$URL/js/app.js"
+          curl -fsS -o /dev/null "$URL/css/general/base.css"
+
+      - name: La API exige autenticación
+        run: |
+          codigo=$(curl -s -o /dev/null -w "%{http_code}" "$URL/api/equipos")
+          echo "Respuesta sin token: $codigo"
+          case "$codigo" in
+            401|403) ;;
+            *) echo "La API debía rechazar la llamada sin token"; exit 1 ;;
+          esac
