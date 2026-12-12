@@ -1,0 +1,126 @@
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.casilla input {
+  width: auto;
+  margin-top: 0.25rem;
+}
+
+button.enlace {
+  display: inline;
+  padding: 0;
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  text-decoration: underline;
+  box-shadow: none;
+}
+
+button.enlace:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+#dialogo-terminos p {
+  margin: 0.7rem 0;
+}
+
+:root[data-perfil="empresa"] {
+  --fondo: #f1f5f9;
+  --borde: #e2e8f0;
+  --tinta: #0f172a;
+  --suave: #64748b;
+  --acento: #334155;
+  --acento-fuerte: #0f172a;
+  --celeste: #64748b;
+  --tenue: #e2e8f0;
+  --degradado: linear-gradient(110deg, #0f172a, #334155 65%, #475569);
+  --sombra: 0 12px 30px -14px rgb(15 23 42 / 35%);
+}
+
+:root[data-perfil="administrador"] {
+  --fondo: #f8f6fe;
+  --borde: #e5dcf8;
+  --acento: #7c3aed;
+  --acento-fuerte: #6d28d9;
+  --celeste: #c084fc;
+  --tenue: #f0e9ff;
+  --degradado: linear-gradient(110deg, #5b21b6, #7c3aed 60%, #a855f7);
+  --sombra: 0 12px 30px -14px rgb(109 40 217 / 40%);
+}
+
+:root[data-tema="oscuro"][data-perfil="empresa"] {
+  --fondo: #0b1220;
+  --superficie: #111c30;
+  --tinta: #f1f5f9;
+  --suave: #94a3b8;
+  --borde: #1e293b;
+  --acento: #cbd5e1;
+  --acento-fuerte: #f1f5f9;
+  --tenue: #1e293b;
+}
+
+:root[data-tema="oscuro"][data-perfil="administrador"] {
+  --fondo: #130d24;
+  --superficie: #1d1536;
+  --borde: #37285e;
+  --acento: #a78bfa;
+  --acento-fuerte: #c4b5fd;
+  --tenue: #2a1d52;
+}
+
+.subtitulo {
+  margin: 1.8rem 0 0.8rem;
+}
+
+#condiciones {
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.menu {
+  gap: 0.2rem;
+}
+
+.casilla .enlace {
+  display: inline;
+}
+
+#dialogo-terminos-empresa {
+  display: none;
+  width: min(820px, 94vw);
+}
+
+#dialogo-terminos-empresa[open] {
+  display: grid;
+  gap: 0.9rem;
+}
+
+#pdf-terminos {
+  width: 100%;
+  height: 60vh;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+#texto-terminos {
+  max-height: 55vh;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--tenue);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+#resumen-terminos {
+  color: var(--suave);
+}
+
+#dialogo-condiciones {
+  width: min(680px, 94vw);
+}
