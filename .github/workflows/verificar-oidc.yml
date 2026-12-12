@@ -1,0 +1,55 @@
+name: Verificar AWS OIDC
+
+on:
+  workflow_dispatch:
+    inputs:
+      alcance:
+        description: Qué rol probar
+        type: choice
+        options: [plan, dev, prod, todos]
+        default: plan
+  push:
+    branches: [development]
+    paths:
+      - "iac/bootstrap/**"
+      - ".github/workflows/verificar-oidc.yml"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    name: Rol de plan
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || inputs.alcance == 'plan' || inputs.alcance == 'todos'
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.ROL_PLAN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: aws sts get-caller-identity
+
+  dev:
+    name: Rol de dev
+    runs-on: ubuntu-latest
+    if: inputs.alcance == 'dev' || inputs.alcance == 'todos'
+    environment: dev
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.ROL_DEV }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: aws sts get-caller-identity
+
+  prod:
+    name: Rol de prod
+    runs-on: ubuntu-latest
+    if: inputs.alcance == 'prod' || inputs.alcance == 'todos'
+    environment: prod
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.ROL_PROD }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: aws sts get-caller-identity

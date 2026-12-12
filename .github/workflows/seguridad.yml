@@ -1,0 +1,28 @@
+name: Seguridad
+
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - "iac/**"
+      - ".github/workflows/seguridad.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkov:
+    name: Checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: iac
+          framework: terraform
+          quiet: true
+          soft_fail: true
+          output_format: cli
+          download_external_modules: false

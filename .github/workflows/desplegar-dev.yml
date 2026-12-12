@@ -1,0 +1,71 @@
+name: Desplegar dev
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - "iac/**"
+      - "backend/**"
+      - "frontend/**"
+      - "database/**"
+      - ".github/workflows/desplegar-dev.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-dev
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    uses: ./.github/workflows/validar.yml
+
+  desplegar:
+    name: Aplicar en dev
+    needs: validar
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.salida.outputs.url }}
+    environment:
+      name: dev
+      url: ${{ steps.salida.outputs.url }}
+    env:
+      TF_VAR_correo_remitente: ${{ secrets.CORREO_REMITENTE }}
+      TF_VAR_correos_verificados: ${{ secrets.CORREOS_VERIFICADOS }}
+      TF_VAR_usuarios_demo: ${{ secrets.USUARIOS_DEMO }}
+      TF_VAR_claves_usuarios: ${{ secrets.CLAVES_USUARIOS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/preparar-terraform
+        with:
+          ambiente: dev
+          rol: ${{ vars.ROL_DEV }}
+          region: ${{ vars.AWS_REGION }}
+          bucket: ${{ vars.ESTADO_BUCKET }}
+
+      - name: Plan
+        working-directory: iac
+        run: terraform plan -input=false -no-color -var-file=ambientes/dev.tfvars -out=plan.tfplan
+
+      - name: Aplicar
+        working-directory: iac
+        run: terraform apply -input=false -auto-approve plan.tfplan
+
+      - name: Dirección de la aplicación
+        id: salida
+        working-directory: iac
+        run: |
+          url=$(terraform output -raw url_aplicacion)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Aplicación dev: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  verificar:
+    name: Verificar dev
+    needs: desplegar
+    uses: ./.github/workflows/smoke-test.yml
+    with:
+      url: ${{ needs.desplegar.outputs.url }}

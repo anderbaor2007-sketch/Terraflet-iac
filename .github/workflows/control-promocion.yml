@@ -1,0 +1,42 @@
+name: Control de promoción
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+    branches: [development, main]
+
+permissions:
+  contents: read
+
+jobs:
+  ramas:
+    name: Control de promoción
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.base_ref }}
+      ORIGEN: ${{ github.head_ref }}
+      TITULO: ${{ github.event.pull_request.title }}
+    steps:
+      - name: Solo se promociona en el orden feature, development, main
+        run: |
+          if [ "$BASE" = "main" ]; then
+            if [ "$ORIGEN" != "development" ]; then
+              echo "main solo recibe PR desde development. Origen: $ORIGEN"
+              exit 1
+            fi
+          else
+            case "$ORIGEN" in
+              feature/*|fix/*|docs/*|ci/*|chore/*|dependabot/*) ;;
+              *)
+                echo "development solo recibe PR desde feature/*, fix/*, docs/*, ci/*, chore/* o dependabot/*. Origen: $ORIGEN"
+                exit 1
+                ;;
+            esac
+          fi
+
+      - name: El título sigue el formato de commits convencionales
+        run: |
+          if ! printf '%s' "$TITULO" | grep -Eq '^(feat|fix|docs|ci|chore|refactor|test|release)(\([a-z0-9-]+\))?: .+'; then
+            echo "El título debe ser tipo: resumen, con tipo feat, fix, docs, ci, chore, refactor, test o release"
+            exit 1
+          fi
