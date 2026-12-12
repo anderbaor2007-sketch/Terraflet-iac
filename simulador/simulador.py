@@ -44,10 +44,13 @@ def main():
     opciones.add_argument("--intervalo", type=float, default=10)
     opciones.add_argument("--ciclos", type=int, default=0)
     opciones.add_argument("--fuera-geocerca", action="store_true")
+    opciones.add_argument("--viaje", help="Código del equipo que viaja a la obra y vuelve, por ejemplo EQ-001")
+    opciones.add_argument("--obra", default="-8.079,-79.118", help="Latitud,longitud de la obra")
+    opciones.add_argument("--pasos", type=int, default=6, help="Ciclos de cada tramo del viaje")
     argumentos = opciones.parse_args()
+    obra = tuple(float(v) for v in argumentos.obra.split(","))
     datos = configuracion()
-    centro = datos["geocerca"]
-    desvio = (centro["radio_km"] + 10) / 111 if argumentos.fuera_geocerca else 0
+    desvio = (datos["radio_km"] + 10) / 111 if argumentos.fuera_geocerca else 0
     with tempfile.TemporaryDirectory() as carpeta:
         clientes = {equipo: conectar(equipo, datos, carpeta) for equipo in datos["equipos"]}
         ciclo = 0
@@ -55,11 +58,18 @@ def main():
             while argumentos.ciclos == 0 or ciclo < argumentos.ciclos:
                 for indice, (equipo, cliente) in enumerate(clientes.items()):
                     angulo = ciclo / 12 + indice * 2
+                    centro = datos["equipos"][equipo]
+                    avance = 0.0
+                    if equipo == argumentos.viaje:
+                        tramo, paso = divmod(ciclo, argumentos.pasos)
+                        avance = [0, paso / argumentos.pasos, 1, 1 - paso / argumentos.pasos][min(tramo, 3)] if tramo < 4 else 0
+                    latitud = centro["latitud"] + (obra[0] - centro["latitud"]) * avance
+                    longitud = centro["longitud"] + (obra[1] - centro["longitud"]) * avance
                     mensaje = {
                         "equipoId": equipo,
                         "empresaId": datos["equipos"][equipo]["empresa_id"],
-                        "latitud": round(centro["latitud"] + desvio + 0.01 * math.sin(angulo), 6),
-                        "longitud": round(centro["longitud"] + 0.01 * math.cos(angulo), 6),
+                        "latitud": round(latitud + desvio + 0.002 * math.sin(angulo), 6),
+                        "longitud": round(longitud + 0.002 * math.cos(angulo), 6),
                         "velocidad": round(random.uniform(0, 15), 1),
                         "motor": "encendido",
                         "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
