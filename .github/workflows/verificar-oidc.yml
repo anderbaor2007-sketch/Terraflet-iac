@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || inputs.alcance == 'plan' || inputs.alcance == 'todos'
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.ROL_PLAN }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -36,7 +36,7 @@ jobs:
     if: inputs.alcance == 'dev' || inputs.alcance == 'todos'
     environment: dev
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.ROL_DEV }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -48,7 +48,7 @@ jobs:
     if: inputs.alcance == 'prod' || inputs.alcance == 'todos'
     environment: prod
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.ROL_PROD }}
           aws-region: ${{ vars.AWS_REGION }}
