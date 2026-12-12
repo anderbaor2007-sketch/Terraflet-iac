@@ -72,6 +72,7 @@ resource "aws_lambda_function" "este" {
   source_code_hash = data.archive_file.paquete.output_base64sha256
   timeout          = var.timeout
   memory_size      = var.memoria
+  publish          = true
 
   dynamic "environment" {
     for_each = length(var.entorno) > 0 ? [var.entorno] : []
@@ -82,4 +83,10 @@ resource "aws_lambda_function" "este" {
   }
 
   depends_on = [aws_iam_role_policy.este, aws_cloudwatch_log_group.este]
+}
+
+resource "aws_lambda_alias" "vivo" {
+  name             = "vivo"
+  function_name    = aws_lambda_function.este.function_name
+  function_version = aws_lambda_function.este.version
 }

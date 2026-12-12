@@ -24,12 +24,12 @@ resource "aws_rds_cluster" "este" {
 
   serverlessv2_scaling_configuration {
     min_capacity = 0.5
-    max_capacity = 4
+    max_capacity = var.capacidad_maxima
   }
 }
 
 resource "aws_rds_cluster_instance" "este" {
-  count = 2
+  count = var.instancias
 
   identifier         = "${var.prefijo}-aurora-${count.index + 1}"
   cluster_identifier = aws_rds_cluster.este.id

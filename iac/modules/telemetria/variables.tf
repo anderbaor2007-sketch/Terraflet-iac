@@ -41,13 +41,29 @@ variable "correo_alertas" {
 }
 
 variable "dispositivos" {
-  type = map(string)
+  type = map(object({
+    empresa = string
+    ciudad  = string
+  }))
 }
 
 variable "geocerca" {
   type = object({
-    latitud  = number
-    longitud = number
     radio_km = number
+    ciudades = map(object({
+      latitud  = number
+      longitud = number
+    }))
   })
+}
+
+variable "radio_base_km" {
+  description = "Distancia (km) a la que se considera que el equipo está en la empresa o en la obra"
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = var.radio_base_km > 0 && var.radio_base_km <= 10
+    error_message = "radio_base_km debe estar entre 0 y 10 km."
+  }
 }

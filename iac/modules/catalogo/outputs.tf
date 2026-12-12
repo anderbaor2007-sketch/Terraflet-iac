@@ -20,7 +20,23 @@ output "funciones" {
       nombre     = module.crear_reserva.nombre
       invoke_arn = module.crear_reserva.invoke_arn
     }
+    "gestionar-flota" = {
+      nombre     = module.gestionar_flota.nombre
+      invoke_arn = module.gestionar_flota.invoke_arn
+    }
+    "administrar-reservas" = {
+      nombre     = module.administrar_reservas.nombre
+      invoke_arn = module.administrar_reservas.invoke_arn
+    }
+    "administrar-cuentas" = {
+      nombre     = module.administrar_cuentas.nombre
+      invoke_arn = module.administrar_cuentas.invoke_arn
+    }
   }
+}
+
+output "validador" {
+  value = module.validar_foto.nombre
 }
 
 output "fotos_dominio" {
