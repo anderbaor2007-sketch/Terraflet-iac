@@ -54,9 +54,31 @@ def ultima(equipo_id):
     item = tabla.get_item(Key={"equipoId": equipo_id, "timestamp": "ULTIMA"}).get("Item")
     if not item:
         raise ErrorApi(404, "El equipo aún no envía telemetría")
+    obra = consultar(
+        "SELECT destino, destino_latitud, destino_longitud FROM reservas WHERE equipo_id = :id "
+        "AND estado = 'confirmada' AND destino_latitud IS NOT NULL "
+        "AND CAST(now() AT TIME ZONE 'America/Lima' AS date) BETWEEN fecha_inicio AND fecha_fin "
+        "ORDER BY fecha_inicio LIMIT 1",
+        [parametro("id", equipo_id)],
+    )
+    destino = (
+        {"nombre": obra[0]["destino"], "latitud": float(obra[0]["destino_latitud"]), "longitud": float(obra[0]["destino_longitud"])}
+        if obra
+        else None
+    )
     return responder(
         200,
-        {"equipoId": equipo_id, **punto(item, item["marca"]), "fueraGeocerca": item.get("fueraGeocerca", False)},
+        {
+            "equipoId": equipo_id,
+            **punto(item, item["marca"]),
+            "fueraGeocerca": item.get("fueraGeocerca", False),
+            "ciudad": item.get("ciudad"),
+            "distanciaKm": float(item.get("distanciaKm", 0)),
+            "sinSenal": item.get("sinSenal", False),
+            "fase": item.get("fase", "empresa"),
+            "eventos": item.get("eventos", []),
+            "destino": destino,
+        },
     )
 
 
